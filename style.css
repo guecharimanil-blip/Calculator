@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #eec7a9;
+    text-align: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+::selection {
+    background: white;
+    color: black;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #807575;
+    margin-top: 20px;
+    text-shadow: 5px 5px 10px #0000004d;
+}
+
+/* =========================
+   Calculator container
+========================= */
+
+.c {
+    width: fit-content;
+    background: #201d1d;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+    padding: 15px 20px;
+
+    border-radius: 10px;
+    box-shadow: 0 0 10px #0000004d;
+}
+
+/* =========================
+   Display
+========================= */
+
+#display {
+    width: 100%;
+    min-height: 50px;
+
+    background: rgba(169, 169, 169, 0.71);
+     box-shadow:
+        inset 4px 4px 5px #00000066,
+        inset -2px -2px 3px #ffffff22;
+    border: none;
+    outline: none;
+    border-radius: 3px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5px 20px;
+    color: black;
+    font-size: 1.5rem;
+}
+
+/* =========================
+   Keypad
+========================= */
+
+#keypad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    gap: 10px;
+}
+
+#keypad button {
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    outline: none;
+    border-radius: 50%;
+
+    color: white;
+    
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow: 5px 5px 10px #0000004d;
+
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#keypad button:not(.controls) {
+    background: #565555;
+}
+/* =========================
+   Normal buttons
+========================= */
+
+#keypad button:not(.controls):hover {
+    background: rgba(86, 85, 85, 0.6);
+}
+
+/* =========================
+   Control buttons
+========================= */
+
+.or {
+    background: orange;
+}
+
+.controls:hover {
+    background: rgba(255, 166, 0, 0.6);
+}
+
+#keypad button:hover {
+    transform: translateY(-2px);
+}
+
+#keypad button:active {
+    transform: translateY(1px);
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media screen and (max-width: 400px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .c {
+        width: calc(100% - 20px);
+        padding: 10px;
+    }
+
+    #display {
+        font-size: 1.2rem;
+        padding: 5px 10px;
+    }
+}
